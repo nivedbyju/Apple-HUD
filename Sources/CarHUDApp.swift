@@ -1,3 +1,4 @@
+swift
 import SwiftUI
 import CoreLocation
 import Combine
@@ -282,3 +283,45 @@ struct ContentView: View {
                 Slider(value: $brightness, in: 0.2...1.0)
                     .frame(width: 110)
                     .tint(selectedTheme.color)
+Use code with caution.
+.onChange(of: brightness) { newValue in
+UIScreen.main.brightness = CGFloat(newValue)
+}
+}
+Button {
+locationManager.resetTrip()
+} label: {
+Text("Reset Trip")
+.font(.subheadline.bold())
+.padding(.horizontal, 12)
+.padding(.vertical, 8)
+.background(Color.white.opacity(0.15))
+.foregroundStyle(.white)
+.clipShape(Capsule())
+}
+}
+.padding(.horizontal, 18)
+.padding(.vertical, 12)
+.background(.ultraThinMaterial.opacity(0.85))
+.environment(.colorScheme, .dark)
+.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+}
+}
+struct HUDMetricBox: View {
+let title: String
+let value: String
+let color: Color
+var body: some View {
+VStack(spacing: 4) {
+Text(title)
+.font(.system(size: 14, weight: .bold, design: .rounded))
+.tracking(2)
+.foregroundStyle(color.opacity(0.75))
+Text(value)
+.font(.system(size: 32, weight: .bold, design: .rounded))
+.monospacedDigit()
+.foregroundStyle(color)
+}
+.frame(minWidth: 130)
+}
+}
