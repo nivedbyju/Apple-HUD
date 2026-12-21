@@ -44,4 +44,3 @@ jobs:
           name: CarHUD-iPad-IPA
           path: CarHUD.ipa
           if-no-files-found: error
-
